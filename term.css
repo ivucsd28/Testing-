@@ -172,3 +172,21 @@ footer {
   color: rgba(241, 236, 255, .45);
 }
 .links { display: flex; flex-wrap: wrap; gap: 4px 1ch; } /* wraps on narrow phones instead of overflowing */
+
+/* ---- long text pages (privacy.html, terms.html) ---- */
+.doc { max-width: 72ch; color: rgba(241, 236, 255, .82); animation: docIn .5s ease-out both; }
+.doc h2 { margin: 2em 0 .6em; font-size: 14px; font-weight: 500; color: var(--orange); }
+.doc h2::before { content: "## "; color: var(--faint); }
+.doc p, .doc ul { margin: 0 0 1em; }
+.doc ul { padding-left: 2ch; list-style: none; }
+.doc li { position: relative; margin-bottom: .4em; }
+.doc li::before { content: "-"; position: absolute; left: -2ch; color: var(--faint); }
+.doc a { color: var(--orange); }
+.doc .meta { color: var(--dim); }
+/* While a page is a draft: a box that says so, and every guess marked where it sits. */
+.draft-note { padding: 1.2em 2ch; color: var(--yellow); line-height: 1.6; }
+.draft-note > .frame { color: rgba(252, 204, 60, .5); }
+.draft-note p { margin: 0; }
+.tbd { background: none; color: var(--yellow); border-bottom: 1px dashed rgba(252, 204, 60, .6); }
+@keyframes docIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .doc { animation: none; } }

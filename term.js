@@ -1,7 +1,10 @@
 // The prompt every page shares: type a command, get output, go places.
 // Each page calls SICTerm({ page }) and can add or override commands, or allow `only` some.
 (function () {
-  const PAGES = { "/home": "index.html", "/info": "info.html", "/apply": "apply.html" };
+  const PAGES = {
+    "/home": "index.html", "/info": "info.html", "/apply": "apply.html",
+    "/privacy": "privacy.html", "/terms": "terms.html",
+  };
   const CONTACT = "mailto:james@startupincubatorsd.com";
   const HELP = [
     "/apply     apply to the pilot",
@@ -12,6 +15,8 @@
     "/talent    work at a startup",
     "/home      back to the light",
     "/contact   email us",
+    "/privacy   what we do with your data",
+    "/terms     the rules for the site and hub",
     "/goal      the rule",
     "/clear     clear the screen",
   ];
@@ -25,7 +30,7 @@
   const TALENT_URL = "";
 
   window.SICTerm = function (opts) {
-    const here = opts.page; // "/home", "/info" or "/apply"
+    const here = opts.page; // a key of PAGES, like "/home" or "/privacy"
     const form = document.getElementById("prompt");
     const input = document.getElementById("in");
     const log = document.getElementById("log");
@@ -62,6 +67,8 @@
       "/exit": open("/home"),
       "/info": open("/info"),
       "/apply": open("/apply"),
+      "/privacy": open("/privacy"),
+      "/terms": open("/terms"),
       "/contact": () => go(CONTACT),
       "/goal": () => say("don't stop until you've escaped."),
       "/clear": () => { log.textContent = ""; },
@@ -168,7 +175,7 @@
 
   // Links between the site's own pages keep any ?scout=... referral.
   if (location.search) {
-    document.querySelectorAll('a.btn[href$=".html"]').forEach((a) => {
+    document.querySelectorAll('a.btn[href$=".html"], .doc a[href$=".html"]').forEach((a) => {
       a.setAttribute("href", a.getAttribute("href") + location.search);
     });
   }

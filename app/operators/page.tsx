@@ -12,7 +12,7 @@ export default async function OperatorsPage() {
   const used = new Set(board.jobs.map((j) => j.fn));
   return (
     <>
-      <div className="title"><h1>Jobs</h1><p>Checked {stamp(board.refreshedAt)}</p></div>
+      <div className="title"><h1>Jobs</h1><p>{board.jobs.length.toLocaleString("en-US")} open roles, read from each company&apos;s own job board {stamp(board.refreshedAt)}.</p></div>
       <JobsBrowser jobs={board.jobs} companies={toCards(board).sort((a, b) => a.name.localeCompare(b.name))} functions={FUNCTION_NAMES.filter((x) => used.has(x))} levels={LEVEL_NAMES} />
     </>
   );

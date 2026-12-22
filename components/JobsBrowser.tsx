@@ -1,8 +1,9 @@
 "use client";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { daysSince } from "@/lib/format";
+import { FILTERS_CHANGED } from "@/lib/commands";
 import type { CompanyCard, Job } from "@/lib/types";
-import { JobRow, useMounted } from "./bits";
+import { Frame, JobRow, Search, useMounted } from "./bits";
 
 const EMPTY = { q: "", company: "", fn: "", level: "", place: "", yc: "", stage: "", posted: "", sort: "newest" };
 type Filters = typeof EMPTY;
@@ -30,8 +31,14 @@ export function JobsBrowser({ jobs, companies, functions, levels }: { jobs: Job[
 
   // Filters live in the address, so a filtered list can be shared or bookmarked.
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    setF((old) => ({ ...old, ...Object.fromEntries(Object.keys(EMPTY).filter((k) => params.has(k)).map((k) => [k, params.get(k)!])) }));
+    const read = () => {
+      const params = new URLSearchParams(location.search);
+      setF({ ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).filter((k) => params.has(k)).map((k) => [k, params.get(k)!])) });
+      setShown(PAGE);
+    };
+    read();
+    addEventListener(FILTERS_CHANGED, read); // the command prompt, when it's used on this page
+    return () => removeEventListener(FILTERS_CHANGED, read);
   }, []);
   const set = (patch: Partial<Filters>) => {
     const next = { ...f, ...patch };
@@ -69,9 +76,7 @@ export function JobsBrowser({ jobs, companies, functions, levels }: { jobs: Job[
   return (
     <div className="browse">
       <div className="finder">
-        <label className="field search"><span>Search jobs</span>
-          <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder="Title, company, city or skill" />
-        </label>
+        <Search label="Search jobs" value={f.q} onChange={(q) => set({ q })} placeholder="title, company, city or skill" />
         <div className="quick" role="group" aria-label="Quick filters">
           <button type="button" className="chip" aria-pressed={f.level === "Internship"} onClick={() => set({ level: f.level === "Internship" ? "" : "Internship" })}>Internships</button>
           <button type="button" className="chip" aria-pressed={f.level === "Early career"} onClick={() => set({ level: f.level === "Early career" ? "" : "Early career" })}>Early career</button>
@@ -98,7 +103,7 @@ export function JobsBrowser({ jobs, companies, functions, levels }: { jobs: Job[
         <Select label="Sort" value={f.sort} onChange={(sort) => set({ sort })} options={[["newest", "Newest first"], ["oldest", "Oldest first"], ["company", "Company name"]]} />
       </div>
       {results.length === 0 && mounted ? (
-        <div className="empty"><h2>No jobs match these filters</h2><p>Remove a filter or search for something broader.</p></div>
+        <div className="empty"><Frame /><h2>No jobs match these filters</h2><p>Remove a filter or search for something broader.</p></div>
       ) : (
         <ul className="jobs">{results.slice(0, shown).map((j) => <JobRow key={j.id} job={j} company={byId.get(j.companyId)!} />)}</ul>
       )}

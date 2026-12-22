@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FollowButton, YcTag } from "@/components/bits";
+import { FollowButton, Frame, YcTag } from "@/components/bits";
 import { CompanyJobs } from "@/components/CompanyJobs";
 import { getBoard } from "@/lib/board";
 import { day, money } from "@/lib/format";
@@ -48,18 +48,18 @@ export default async function CompanyPage({ params }: Props) {
           {c.website && <a className="btn" href={c.website} target="_blank" rel="noopener noreferrer">Website</a>}
         </div>
       </header>
-      {c.identity.note && <p className="callout"><b>{pending ? "Profile pending." : c.identity.confidence === "confirmed" ? "Note." : "Unconfirmed match."}</b> {c.identity.note}</p>}
+      {c.identity.note && <p className="callout"><Frame /><b>{pending ? "Profile pending." : c.identity.confidence === "confirmed" ? "Note." : "Unconfirmed match."}</b> {c.identity.note}</p>}
       {!pending && (
         <div className="about">
-          <section><h2>What they do</h2><p>{c.description}</p>{c.tags.length > 0 && <p className="tags">{c.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</p>}</section>
-          <section><h2>Funding and facts</h2>
+          <section><h2 className="sec">What they do</h2><p>{c.description}</p>{c.tags.length > 0 && <p className="tags">{c.tags.map((t) => <span className="tag" key={t}>{t}</span>)}</p>}</section>
+          <section><h2 className="sec">Funding and facts</h2>
             <dl className="facts">{facts.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{k === "Y Combinator" && c.yc.url ? <a href={c.yc.url} target="_blank" rel="noopener noreferrer">{v}</a> : v}</dd></div>)}</dl>
             {f.summary && <p className="small">{f.summary}</p>}
           </section>
         </div>
       )}
       <section>
-        <h2>{jobs.length ? `${jobs.length} open ${jobs.length === 1 ? "role" : "roles"}` : "Open roles"}</h2>
+        <h2 className="sec">{jobs.length ? `${jobs.length} open ${jobs.length === 1 ? "role" : "roles"}` : "Open roles"}</h2>
         <p className="muted small">
           {status?.mode === "live" ? `Read from the company's job board on ${day(status.checkedAt)}. ` : `Last checked ${day(status?.checkedAt ?? c.checkedAt)}. `}
           {status?.mode === "saved" && "The job board didn't answer today, so this is the last saved list. "}

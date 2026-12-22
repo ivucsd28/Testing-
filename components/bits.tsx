@@ -10,6 +10,19 @@ const never = () => () => {};
 /** False while the page is being hydrated. "4 days ago" depends on the clock, so it waits for this. */
 export const useMounted = () => useSyncExternalStore(never, () => true, () => false);
 
+/** A box drawn in characters. Put it first inside a positioned element; `shadow` adds the : edge. */
+export function Frame({ shadow }: { shadow?: boolean }) {
+  return <span className="frame" aria-hidden="true"><i /><i /><i /><i />{shadow && <><i /><i /></>}</span>;
+}
+
+export function Search({ label, placeholder, value, onChange }: { label: string; placeholder: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="ask search"><Frame /><span className="sr-only">{label}</span><b aria-hidden="true">&gt;</b>
+      <input type="search" value={value} placeholder={placeholder} autoComplete="off" onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+}
+
 export function YcTag({ yc }: { yc: Company["yc"] }) {
   return <span className={yc.member ? "tag yc" : "tag"}>{ycLabel(yc)}</span>;
 }

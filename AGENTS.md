@@ -65,6 +65,21 @@ With a live board, `manualJobs` is only a fallback and can stay `[]`. To support
 - `lib/store.ts` and `lib/auth.ts` keep accounts, one private file each in Vercel Blob. Locally they go in `.local-store/`.
 - `components/Store.tsx` is the cart and tracker in the browser. Signed-out visitors save to that browser only.
 
+- `components/Prompt.tsx` is the command prompt on every page; `lib/commands.ts` decides what each command does.
+- `lib/bulb.ts` and `lib/banner.ts` draw the home page's light bulb and big letters in characters.
+
+## The look
+
+It copies the SIC website (sic-website-v2: `term.css`, `term.js`, `index.html`). Keep the two alike.
+
+- One font, JetBrains Mono, with ligatures off. No rounded corners, filled cards, pills, icons or shadows.
+- Boxes are drawn in characters: put `<Frame />` first inside a positioned element (`<Frame shadow />` for the main action).
+  Section headings use `className="sec"`. List rows get their dashed line from CSS. Never type a line's width by hand.
+- `.btn` draws its own `[ ]`, `.chip` its `[x]`, `.btn.main` its `->`. Labels hold plain words only.
+- Orange is for the main action, the current page and key numbers. One orange box per page.
+- `--line` and `--rule` are for decoration only. Text people need to read is `--lavender` or `--soft`.
+- Under reduced motion the bulb holds still, already lit.
+
 ## Rules for the code
 
 - Show outside text through React only, never `dangerouslySetInnerHTML`. Job links must start with http.

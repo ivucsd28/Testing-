@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { CompanyDirectory } from "@/components/FounderOverview";
 import { getBoard, toCards } from "@/lib/board";
 import { day, money, stamp } from "@/lib/format";
@@ -23,18 +24,18 @@ export default async function FoundersPage() {
   ] as const;
   return (
     <>
-      <div className="title"><h1>Companies</h1><p>Checked {stamp(board.refreshedAt)}</p></div>
+      <div className="title"><h1>Companies</h1><p>What each startup builds, how it&apos;s funded and who it&apos;s hiring. Checked {stamp(board.refreshedAt)}.</p></div>
       <ul className="stats">{stats.map(([n, t]) => <li key={t}><b>{n.toLocaleString("en-US")}</b> {t}</li>)}</ul>
       <div className="two">
-        <section aria-labelledby="raises"><h2 id="raises">Latest raises</h2>
+        <section aria-labelledby="raises"><h2 id="raises" className="sec">Latest raises</h2>
           <ol className="raises">{raises.map((c) => (
             <li key={c.id}><Link href={`/companies/${c.id}`}>{c.name}</Link><span>{c.funding.lastRound!.name}</span><b>{money(c.funding.lastRound!.amountUsd)}</b><time>{day(c.funding.lastRound!.date)}</time></li>
           ))}</ol>
         </section>
-        <section aria-labelledby="work"><h2 id="work">What they&apos;re hiring for</h2>
+        <section aria-labelledby="work"><h2 id="work" className="sec">What they&apos;re hiring for</h2>
           <ul className="bars">{work.map(([name, n]) => (
             <li key={name}><Link href={`/operators?fn=${encodeURIComponent(name)}`} title={`${n} open roles in ${name.toLowerCase()}`}>
-              <span>{name}</span><i><i style={{ width: `${Math.max(1, (n / top) * 100)}%` }} /></i><b>{n}</b></Link></li>
+              <span>{name}</span><i aria-hidden="true"><i style={{ "--w": `${(n / top) * 100}%` } as CSSProperties} /></i><b>{n}</b></Link></li>
           ))}</ul>
         </section>
       </div>

@@ -1,21 +1,33 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Frame } from "@/components/bits";
+import { Bulb } from "@/components/Bulb";
+import { banner } from "@/lib/banner";
 import { getBoard } from "@/lib/board";
-import { stamp } from "@/lib/format";
 
 export const revalidate = 21600;
 
+function Art({ lines, className }: { lines: string[]; className: string }) {
+  const { cols, rows } = banner(lines);
+  return <pre className={className} style={{ "--cols": cols } as CSSProperties}>{rows.map((r, i) => <span key={i}>{r.map((run, j) => <span key={j} className={run.cls || undefined}>{run.text}</span>)}{"\n"}</span>)}</pre>;
+}
+
 export default async function Home() {
-  const { jobs, companies, refreshedAt } = await getBoard();
+  const { jobs } = await getBoard();
   const hiring = new Set(jobs.map((j) => j.companyId)).size;
   return (
     <div className="home">
-      <h1>{jobs.length.toLocaleString("en-US")} open roles at {hiring} companies</h1>
-      <p className="lede">What each startup builds, how it&apos;s funded, whether it went through Y Combinator, and the jobs it has open.</p>
-      <div className="doors">
-        <Link href="/operators"><h2>I&apos;m an operator</h2><p>Find a job at a startup. Fill a cart, apply, and follow each application from applied to work trial to success.</p><span>Browse jobs</span></Link>
-        <Link href="/founders"><h2>I&apos;m a founder</h2><p>See {companies.length} companies with their funding and hiring. Follow the ones you care about and keep notes.</p><span>See companies</span></Link>
+      <Bulb />
+      <h1 className="sr-only">Talent: work at a startup</h1>
+      <div className="banner" aria-hidden="true">
+        <Art className="wide-b" lines={["/TALENT", "WORK AT A STARTUP_"]} />
+        <Art className="narrow" lines={["/TALENT", "WORK AT A", "STARTUP_"]} />
       </div>
-      <p className="muted">Job lists checked {stamp(refreshedAt)}, San Diego time.</p>
+      <p className="lede"><b>{jobs.length.toLocaleString("en-US")}</b> open roles at <b>{hiring}</b> startups</p>
+      <ul className="doors">
+        <li><Link className="btn main" href="/operators"><Frame shadow />Browse jobs</Link><p>For operators: fill a cart, apply, track each one.</p></li>
+        <li><Link className="btn main plain" href="/founders"><Frame shadow />See companies</Link><p>For founders: who raised, who&apos;s hiring, who to follow.</p></li>
+      </ul>
     </div>
   );
 }

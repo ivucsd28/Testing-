@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "Cart" };
 export const revalidate = 21600;
 
 export default async function Page() {
-  return <><div className="title"><h1>Cart</h1></div><CartView {...listing(await getBoard())} /></>;
+  return <><div className="title"><h1>Cart</h1><p>Pick jobs while you browse, then apply to them in one sitting.</p></div><CartView {...listing(await getBoard())} /></>;
 }

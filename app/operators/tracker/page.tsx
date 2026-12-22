@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "Applications" };
 export const revalidate = 21600;
 
 export default async function Page() {
-  return <><div className="title"><h1>Applications</h1></div><TrackerView {...listing(await getBoard())} /></>;
+  return <><div className="title"><h1>Applications</h1><p>Every job you&apos;ve applied to, from applied to work trial to success.</p></div><TrackerView {...listing(await getBoard())} /></>;
 }

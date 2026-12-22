@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CONTACT, SIC_SITE } from "@/lib/commands";
+import { Frame } from "./bits";
 import { useStore } from "./Store";
 
 const TABS = {
@@ -16,34 +18,49 @@ export function Header() {
     "/operators/cart": cart.length, "/operators/tracker": tracked.length,
     "/founders/following": Object.values(state.follows).filter((f) => f.on).length,
   };
+  const page = path === "/" ? "home" : { "/operators": "jobs", "/operators/cart": "cart", "/operators/tracker": "applications", "/founders": "companies", "/founders/following": "following" }[path] ?? path.split("/").at(-1);
+  const tab = (href: string, label: string) => (
+    <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}{ready && counts[href] ? <span className="n"> {counts[href]}</span> : null}</Link>
+  );
   return (
-    <header className="top">
-      <div className="wrap top-row">
-        <Link href="/" className="brand">SIC <span>startup jobs</span></Link>
-        <nav className="switch" aria-label="Dashboards">
-          <Link href="/operators" aria-current={side === "operators" ? "true" : undefined}>Operators</Link>
-          <Link href="/founders" aria-current={side === "founders" ? "true" : undefined}>Founders</Link>
-        </nav>
-        <div className="top-end">
-          <Link href="/operators/cart" className="cart-link" aria-label={`Cart, ${cart.length} jobs`}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 4h2.2l2.3 11.2h10.4L20.5 7.5H6" /><circle cx="9" cy="19.5" r="1.4" /><circle cx="16.5" cy="19.5" r="1.4" />
-            </svg>
-            {ready && cart.length > 0 && <b>{cart.length}</b>}
-          </Link>
-          <Link href="/account" className="who">{account ? account.username : "Sign in"}</Link>
-        </div>
+    <>
+      <div className="bar">
+        <div className="bar-row"><span aria-hidden="true">o o o</span><Link href="/" aria-label="SIC startup jobs, home">sic -- ~/startup-jobs -- {page}</Link></div>
+        <div className="rule" aria-hidden="true" />
       </div>
-      {side && (
-        <nav className="wrap tabs" aria-label={side === "operators" ? "Operator pages" : "Founder pages"}>
-          {TABS[side].map(([href, label]) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
-              {label}{ready && counts[href] ? <span className="n">{counts[href]}</span> : null}
-            </Link>
-          ))}
-        </nav>
+      {path !== "/" && <div className="light" aria-hidden="true" />}
+      {path !== "/" && (
+        <header className="nav">
+          <div className="wrap nav-row">
+            <nav aria-label="Dashboards">
+              <Link className="btn" href="/operators" aria-current={side === "operators" ? "true" : undefined}>Operators</Link>
+              <Link className="btn" href="/founders" aria-current={side === "founders" ? "true" : undefined}>Founders</Link>
+            </nav>
+            {side && <nav className="tabs" aria-label={side === "operators" ? "Operator pages" : "Founder pages"}>{TABS[side].map(([href, label]) => tab(href, label))}</nav>}
+            <div className="nav-end">
+              {side !== "operators" && <Link className="btn" href="/operators/cart">Cart{ready && cart.length > 0 && <span className="n">&nbsp;{cart.length}</span>}</Link>}
+              <Link className="btn" href="/account"><span className="who">{account ? account.username : "Log in"}</span></Link>
+            </div>
+          </div>
+        </header>
       )}
-    </header>
+    </>
+  );
+}
+
+export function Footer() {
+  const { account } = useStore();
+  return (
+    <footer className="foot">
+      <div className="rule" aria-hidden="true" />
+      <div className="foot-row">
+        <span>(c) 2026 Startup Incubator Club</span>
+        <nav aria-label="Site">
+          <a className="btn" href={CONTACT}>Contact</a><a className="btn" href={`${SIC_SITE}/info`}>Info</a><a className="btn" href="/api/data">Data</a>
+          <Link className="btn" href="/account">{account ? "Account" : "Log in"}</Link>
+        </nav>
+      </div>
+    </footer>
   );
 }
 
@@ -54,9 +71,9 @@ export function Notices() {
       {saveError && <p className="save-error" role="alert">{saveError}</p>}
       <div className="toast-area" role="status">
         {toast && (
-          <div className="toast" key={toast.id}>
+          <div className="toast" key={toast.id}><Frame />
             <span>{toast.text}</span>
-            {toast.undo && <button type="button" onClick={() => { toast.undo!(); dismissToast(); }}>Undo</button>}
+            {toast.undo && <button type="button" className="btn in" onClick={() => { toast.undo!(); dismissToast(); }}>Undo</button>}
           </div>
         )}
       </div>

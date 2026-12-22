@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { day, roundLine } from "@/lib/format";
 import type { CompanyCard, Job } from "@/lib/types";
-import { FollowButton, rolesText, YcTag } from "./bits";
+import { FollowButton, Frame, rolesText, YcTag } from "./bits";
 import { useStore } from "./Store";
 
 function Note({ id }: { id: string }) {
@@ -24,13 +24,13 @@ export function FollowingView({ companies, latest }: { companies: CompanyCard[];
   if (!ready) return <p className="muted">Loading the companies you follow.</p>;
   const list = companies.filter((c) => state.follows[c.id]?.on);
   if (!list.length) {
-    return <div className="empty"><h2>You&apos;re not following any companies</h2><p>Follow a company to keep its funding, newest roles and your own notes together here.</p><Link className="btn main" href="/founders">See companies</Link></div>;
+    return <div className="empty"><Frame /><h2>You&apos;re not following any companies</h2><p>Follow a company to keep its funding, newest roles and your own notes together here.</p><Link className="btn main" href="/founders"><Frame shadow />See companies</Link></div>;
   }
   return (
     <>
       <ul className="follow-list">
         {list.map((c) => (
-          <li key={c.id}>
+          <li key={c.id}><Frame />
             <div className="follow-top"><div><h2><Link href={`/companies/${c.id}`}>{c.name}</Link></h2><span className="tags"><YcTag yc={c.yc} /><span className="tag">{c.funding.stage}</span></span></div><FollowButton id={c.id} name={c.name} /></div>
             <dl className="facts"><div><dt>Last round</dt><dd>{roundLine(c.funding) ?? c.funding.status}</dd></div><div><dt>Open roles</dt><dd>{rolesText(c)}</dd></div></dl>
             {latest[c.id]?.length > 0 && <ul className="mini">{latest[c.id].map((j) => <li key={j.id}><a href={j.url} target="_blank" rel="noopener noreferrer">{j.title}</a> <span>{day(j.postedAt) ?? "date not shown"}</span></li>)}</ul>}
@@ -38,7 +38,7 @@ export function FollowingView({ companies, latest }: { companies: CompanyCard[];
           </li>
         ))}
       </ul>
-      {!account && <p className="muted">Saved in this browser only. <Link href="/account">Sign in</Link> to keep this list on every device.</p>}
+      {!account && <p className="muted">Saved in this browser only. <Link href="/account">Log in</Link> to keep this list on every device.</p>}
     </>
   );
 }

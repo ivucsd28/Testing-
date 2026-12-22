@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { Frame } from "./bits";
 import { useStore } from "./Store";
 
 export function AccountView() {
@@ -14,17 +15,17 @@ export function AccountView() {
     setBusy(true); setError(null);
     try { await fn(); } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   };
-  if (!ready) return <p className="muted">Checking whether you&apos;re signed in.</p>;
+  if (!ready) return <p className="muted">Checking whether you&apos;re logged in.</p>;
   const follows = Object.values(state.follows).filter((f) => f.on).length;
 
   if (account) {
     return (
-      <div className="panel">
+      <div className="panel"><Frame />
         <h1>{account.username}</h1>
         <p>{cart.length} in your cart, {tracked.length} {tracked.length === 1 ? "application" : "applications"}, {follows} {follows === 1 ? "company" : "companies"} followed. Saved to your account.</p>
         {error && <p className="error" role="alert">{error}</p>}
-        <button type="button" className="btn" disabled={busy} onClick={() => run(signOut)}>Sign out</button>
-        <hr />
+        <button type="button" className="btn" disabled={busy} onClick={() => run(signOut)}>Log out</button>
+        <div className="rule" aria-hidden="true" />
         {confirming ? (
           <><p>This deletes your cart, applications, notes and followed companies for good.</p>
             <div className="row"><button type="button" className="btn danger" disabled={busy} onClick={() => run(async () => { await deleteAccount(); setConfirming(false); })}>Delete my account</button><button type="button" className="btn" onClick={() => setConfirming(false)}>Keep it</button></div></>
@@ -39,8 +40,8 @@ export function AccountView() {
   };
   const anything = cart.length + tracked.length + follows;
   return (
-    <div className="panel">
-      <h1>{mode === "login" ? "Sign in" : "Create an account"}</h1>
+    <div className="panel"><Frame />
+      <h1>{mode === "login" ? "Log in" : "Create an account"}</h1>
       <p>An account keeps your cart, applications and followed companies on every device.{anything > 0 && " What you've saved in this browser moves into it."}</p>
       <form onSubmit={submit}>
         <label className="field"><span>Username</span><input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required minLength={3} maxLength={30} /></label>
@@ -49,16 +50,16 @@ export function AccountView() {
           <>
             <p className="hint">At least 10 characters. Passwords can&apos;t be reset yet, so save it in a password manager.</p>
             <fieldset><legend>I&apos;m here as</legend>
-              <label><input type="radio" name="home" value="operators" defaultChecked /> An operator looking for a job</label>
-              <label><input type="radio" name="home" value="founders" /> A founder following companies</label>
+              <label className="tick"><input type="radio" name="home" value="operators" defaultChecked /><span /> An operator looking for a job</label>
+              <label className="tick"><input type="radio" name="home" value="founders" /><span /> A founder following companies</label>
             </fieldset>
           </>
         )}
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn main" disabled={busy}>{mode === "login" ? "Sign in" : "Create account"}</button>
+        <button className="btn main" disabled={busy}><Frame shadow />{mode === "login" ? "Log in" : "Create account"}</button>
       </form>
       <button type="button" className="link" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(null); }}>
-        {mode === "login" ? "New here? Create an account" : "Already have an account? Sign in"}
+        {mode === "login" ? "New here? Create an account" : "Already have an account? Log in"}
       </button>
     </div>
   );

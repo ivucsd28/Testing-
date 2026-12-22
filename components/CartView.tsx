@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { day } from "@/lib/format";
+import { Frame } from "./bits";
 import { useStore } from "./Store";
 
 export function CartView({ openIds, sureIds }: { openIds: string[]; sureIds: string[] }) {
@@ -10,9 +11,9 @@ export function CartView({ openIds, sureIds }: { openIds: string[]; sureIds: str
   if (!ready) return <p className="muted">Loading your cart.</p>;
   if (!cart.length) {
     return (
-      <div className="empty"><h2>Your cart is empty</h2>
+      <div className="empty"><Frame /><h2>Your cart is empty</h2>
         <p>Add jobs while you browse, then apply to them from here in one sitting.</p>
-        <Link className="btn main" href="/operators">Browse jobs</Link>
+        <Link className="btn main" href="/operators"><Frame shadow />Browse jobs</Link>
       </div>
     );
   }
@@ -25,7 +26,7 @@ export function CartView({ openIds, sureIds }: { openIds: string[]; sureIds: str
       <ul className="jobs">
         {cart.map(([id, it]) => (
           <li className="job cart-item" key={id}>
-            <input type="checkbox" checked={!off.has(id)} onChange={() => toggle(id)} aria-label={`Select ${it.title}`} />
+            <label className="tick"><input type="checkbox" checked={!off.has(id)} onChange={() => toggle(id)} aria-label={`Select ${it.title}`} /><span /></label>
             <div className="job-main">
               <h3><a href={it.url} target="_blank" rel="noopener noreferrer">{it.title}</a></h3>
               <p className="job-co"><Link href={`/companies/${it.companyId}`}>{it.company}</Link></p>
@@ -33,19 +34,19 @@ export function CartView({ openIds, sureIds }: { openIds: string[]; sureIds: str
               {!live.has(id) && sure.has(it.companyId) && <p className="warn">This listing is no longer on the company&apos;s job board.</p>}
             </div>
             <div className="job-acts">
-              <a className="btn" href={it.url} target="_blank" rel="noopener noreferrer">Open application</a>
+              <a className="btn" aria-label={`Open the application for ${it.title}`} href={it.url} target="_blank" rel="noopener noreferrer">Open</a>
               <button type="button" className="link" onClick={() => setStage([id], null)}>Remove</button>
             </div>
           </li>
         ))}
       </ul>
-      <aside className="checkout">
+      <aside className="checkout"><Frame />
         <h2>{picked.length} of {cart.length} selected</h2>
         <p>Apply on each company&apos;s own site, then mark the jobs as applied to follow them in Applications.</p>
         <button type="button" className="btn main" disabled={!picked.length} onClick={() => { setStage(picked.map(([id]) => id), "applied"); setOff(new Set()); }}>
-          Mark {picked.length === 1 ? "1 job" : `${picked.length} jobs`} as applied
+          <Frame shadow />Mark {picked.length} as applied
         </button>
-        {!account && <p className="muted">Saved in this browser only. <Link href="/account">Sign in</Link> to keep your cart on every device.</p>}
+        {!account && <p className="muted">Saved in this browser only. <Link href="/account">Log in</Link> to keep your cart on every device.</p>}
       </aside>
     </div>
   );

@@ -16,7 +16,7 @@ export async function PUT(req: Request) {
   if (error) return error;
   for (let attempt = 0; attempt < 4; attempt++) {
     const doc = await currentAccount();
-    if (!doc) return fail(401, "Sign in again to save your changes.");
+    if (!doc) return fail(401, "Log in again to save your changes.");
     const merged = stateSchema.safeParse(mergeState(doc.value.state, data));
     if (!merged.success) return fail(413, "This account has reached its limit of saved jobs.");
     try {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { day, today } from "@/lib/format";
 import { ACTIVE, STAGE_LABEL, STAGES, TRACKED, type Item, type Stage } from "@/lib/state";
+import { Frame } from "./bits";
 import { useStore } from "./Store";
 
 const localDay = (iso: string) => day(new Date(iso).toLocaleDateString("en-CA"));
@@ -62,9 +63,9 @@ export function TrackerView({ openIds, sureIds }: { openIds: string[]; sureIds: 
   if (!ready) return <p className="muted">Loading your applications.</p>;
   if (!tracked.length) {
     return (
-      <div className="empty"><h2>No applications yet</h2>
+      <div className="empty"><Frame /><h2>No applications yet</h2>
         <p>{cart.length ? "Once you apply to a job in your cart, mark it as applied and it moves here." : "Add jobs to your cart, apply, and follow each one here from applied to work trial to success."}</p>
-        <Link className="btn main" href={cart.length ? "/operators/cart" : "/operators"}>{cart.length ? "Go to your cart" : "Browse jobs"}</Link>
+        <Link className="btn main" href={cart.length ? "/operators/cart" : "/operators"}><Frame shadow />{cart.length ? "Go to your cart" : "Browse jobs"}</Link>
       </div>
     );
   }
@@ -83,7 +84,7 @@ export function TrackerView({ openIds, sureIds }: { openIds: string[]; sureIds: 
       </div>
       {groups.filter(([s, g]) => g.length && (!current || current === s)).map(([s, g]) => (
         <section key={s} className="group" aria-labelledby={`g-${s}`}>
-          <h2 id={`g-${s}`} data-stage={s}>{STAGE_LABEL[s]}</h2>
+          <h2 className="sec" id={`g-${s}`} data-stage={s}>{STAGE_LABEL[s]}</h2>
           <ul>{g.map(([id, it]) => <Row key={id} id={id} item={it} closed={!live.has(id) && sure.has(it.companyId)} />)}</ul>
         </section>
       ))}

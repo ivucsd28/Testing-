@@ -87,3 +87,10 @@ test("sorts titles into kinds of work and levels", () => {
   ];
   for (const [title, fn, level] of cases) assert.deepEqual([jobFunction(title), jobLevel(title)], [fn, level], title);
 });
+
+test("sorts the less common titles too", () => {
+  for (const [title, fn] of [["Technical Sourcer", "People and talent"], ["Head of People", "People and talent"], ["Director of Product, Payments", "Product"],
+    ["Member of Technical Staff", "Software engineering"], ["Head of Solutions Architecture, EMEA", "Sales"], ["Open Application", "Other"]]) {
+    assert.equal(jobFunction(title), fn, title);
+  }
+});

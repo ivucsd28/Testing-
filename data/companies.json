@@ -2590,10 +2590,10 @@
     },
     "careersUrl": "https://job-boards.greenhouse.io/graymatterrobotics",
     "jobSource": {
-      "type": "greenhouse",
-      "board": "graymatterrobotics",
-      "coverage": "full",
-      "note": ""
+      "type": "manual",
+      "board": null,
+      "coverage": "partial",
+      "note": "Copied from the Built In listing as of November 14, 2026, because the company job board could not be read. Some roles may have closed."
     },
     "manualJobs": [
       {
@@ -3569,7 +3569,7 @@
     "jobSource": {
       "type": "greenhouse",
       "board": "metropolis",
-      "coverage": "full",
+      "coverage": "partial",
       "note": "Corporate roles only. Parking site and airport roles are on a separate board: http://externalsp-spplus.icims.com/"
     },
     "manualJobs": [],

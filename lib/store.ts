@@ -17,9 +17,10 @@ const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 
 export async function readDoc<T>(path: string): Promise<Stored<T> | null> {
   if (useBlob) {
-    const res = await get(path, { access: "private", useCache: false });
+    // Compressed answers carry a weak version tag (W/"...") that never matches on save, so ask for a plain one.
+    const res = await get(path, { access: "private", useCache: false, headers: { "accept-encoding": "identity" } });
     if (!res || res.statusCode !== 200) return null;
-    return { value: (await new Response(res.stream).json()) as T, etag: res.blob.etag };
+    return { value: (await new Response(res.stream).json()) as T, etag: res.blob.etag.replace(/^W\//, "") };
   }
   try {
     const text = await readFile(local(path), "utf8");

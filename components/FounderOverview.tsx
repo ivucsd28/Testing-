@@ -46,7 +46,7 @@ export function CompanyDirectory({ companies }: { companies: CompanyCard[] }) {
                 <span className="tags"><YcTag yc={c.yc} /><span className="tag">{c.sector}</span>{c.confidence !== "confirmed" && <span className="tag check">{c.confidence === "unidentified" ? "Profile pending" : "Unconfirmed match"}</span>}</span>
                 <p>{c.oneLiner}</p>
               </div>
-              <div role="cell" data-label="Funding"><b>{c.funding.stage}</b><p>{roundLine(c.funding) ?? c.funding.status}</p>{c.funding.totalRaisedUsd && <p>{money(c.funding.totalRaisedUsd)} raised in total</p>}</div>
+              <div role="cell" data-label="Funding"><b>{c.funding.stage}</b>{(roundLine(c.funding) ?? (c.funding.status !== c.funding.stage && c.funding.status)) && <p>{roundLine(c.funding) ?? c.funding.status}</p>}{c.funding.totalRaisedUsd && <p>{money(c.funding.totalRaisedUsd)} raised in total</p>}</div>
               <div role="cell" data-label="Open roles"><b>{rolesText(c)}</b>{c.newestPost && <p>Newest posted {day(c.newestPost)}</p>}</div>
               <div role="cell"><FollowButton id={c.id} name={c.name} /></div>
             </div>

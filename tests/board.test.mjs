@@ -25,7 +25,7 @@ test("reads an Ashby board into the shared job shape", async () => {
   assert.match(id, /^acme-[0-9a-f]{10}$/);
   assert.deepEqual(job, {
     companyId: "acme", title: "Software Engineer Intern", team: "R&D", location: "San Diego / Remote", remote: true, sanDiego: true,
-    type: "Internship", fn: "Software engineering", level: "Internship", postedAt: "2026-08-11", postedNote: null,
+    type: "Internship", fn: "Software engineering", level: "Internship", postedAt: "2026-08-10", postedNote: null,
     firstSeenAt: "2026-12-22", url: "https://jobs.test/1", salary: "$40/hr",
   });
 });
@@ -75,6 +75,7 @@ test("reads Greenhouse, Workable, Gem, Teamtailor and Amazon", () => {
   assert.equal(aws.length, 1);
   assert.deepEqual([aws[0].postedAt, aws[0].url], ["2026-12-18", "https://www.amazon.jobs/en/jobs/1/sde"]);
   assert.equal(isoDate("not a date"), null);
+  assert.equal(isoDate("2026-12-22T02:00:00Z"), "2026-12-21", "evening in San Diego is still the day before");
 });
 
 test("sorts titles into kinds of work and levels", () => {

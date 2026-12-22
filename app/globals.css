@@ -18,7 +18,7 @@
 * { box-sizing: border-box; }
 html { background: var(--term); overflow-x: clip; }
 body {
-  margin: 0; min-height: 100svh; overflow-x: clip; display: flex; flex-direction: column; color: var(--lavender);
+  position: relative; margin: 0; min-height: 100svh; overflow-x: clip; display: flex; flex-direction: column; color: var(--lavender);
   font: 400 14px/1.6 var(--mono), ui-monospace, Menlo, Consolas, monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
   overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
 }
@@ -153,7 +153,9 @@ summary { cursor: pointer; color: var(--soft); padding: 8px 0; width: fit-conten
 /* ---- home: the bulb, the banner and two ways in ---- */
 .home { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; margin-top: -28px; --cell: clamp(6.6px, 1.12svh, 13px); }
 .bulb { position: relative; font-size: var(--cell); line-height: 1; width: 48ch; height: 32em; user-select: none; } .bulb pre { position: absolute; inset: 0; font: inherit; }
-.bulb .halo { position: absolute; z-index: -1; left: 50%; top: 63%; width: 1500px; height: 1500px; margin: -750px; pointer-events: none; background: radial-gradient(circle, rgba(255, 214, 160, .34) 0%, rgba(255, 140, 40, .16) 6%, rgba(255, 95, 12, .1) 18%, rgba(140, 40, 0, .05) 30%, transparent 50%); }
+/* The glow is wider than a phone, so it lives in a box that cuts it off at the page edge. */
+.glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.halo { position: absolute; opacity: 0; width: 1500px; height: 1500px; margin: -750px; pointer-events: none; background: radial-gradient(circle, rgba(255, 214, 160, .34) 0%, rgba(255, 140, 40, .16) 6%, rgba(255, 95, 12, .1) 18%, rgba(140, 40, 0, .05) 30%, transparent 50%); }
 .banner { width: 100%; container-type: inline-size; } .banner pre { line-height: 1; font-family: inherit; color: rgba(241, 236, 255, .66); font-size: min(8.6px, calc(100cqw / (var(--cols) * .605))); display: inline-block; text-align: left; } .banner .c { color: var(--lavender); } .banner .s { color: rgba(241, 236, 255, .2); } .banner .k { color: var(--orange); } .banner .narrow { display: none; }
 .home .lede { margin: 0; color: var(--soft); } .home .lede b { color: var(--orange); }
 .doors { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; } .doors li { display: flex; flex-direction: column; align-items: center; max-width: 34ch; } .doors .main { margin-right: 0; } .doors p { color: var(--soft); font-size: 13px; margin-top: 4px; text-wrap: balance; }

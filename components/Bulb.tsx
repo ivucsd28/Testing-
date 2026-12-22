@@ -1,18 +1,21 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { COLS, GLOBE, ROWS, renderBulb } from "@/lib/bulb";
+import { COLS, ROWS, renderBulb } from "@/lib/bulb";
 
 const mix = (a: number, b: number, v: number) => Math.round(a + (b - a) * v);
 
 /** The SIC website's light bulb, drawn in characters. It flickers on, then turns slowly on its cord. */
 export function Bulb() {
   const root = useRef<HTMLDivElement>(null);
+  const glow = useRef<HTMLElement>(null);
   useEffect(() => {
-    const [halo, metal, glass, wire] = [...root.current!.children] as HTMLElement[];
+    const [metal, glass, wire] = [...root.current!.children] as HTMLElement[];
+    const halo = glow.current!;
     const draw = (t: number, v: number) => {
       const r = renderBulb(t, v);
       metal.textContent = r.metal; glass.textContent = r.glass; wire.textContent = r.wire;
-      halo.style.left = `${(r.globe[0] / COLS) * 100}%`; halo.style.top = `${(r.globe[1] / ROWS) * 100}%`;
+      const box = root.current!.getBoundingClientRect(), page = halo.parentElement!.getBoundingClientRect();
+      halo.style.left = `${box.left - page.left + (r.globe[0] / COLS) * box.width}px`; halo.style.top = `${box.top - page.top + (r.globe[1] / ROWS) * box.height}px`;
       halo.style.opacity = String(v);
       metal.style.color = `rgba(241,236,255,${0.3 + 0.22 * v})`;
       glass.style.color = `rgba(${mix(190, 255, v)},${mix(185, 170, v)},${mix(205, 80, v)},${0.42 + 0.58 * v})`;
@@ -35,5 +38,5 @@ export function Bulb() {
     frame = requestAnimationFrame(step);
     return () => { cancelAnimationFrame(frame); eye.disconnect(); };
   }, []);
-  return <div className="bulb" ref={root} aria-hidden="true"><i className="halo" style={{ opacity: 0, left: `${(GLOBE[0] / COLS) * 100}%` }} /><pre /><pre /><pre /></div>;
+  return <><div className="glow" aria-hidden="true"><i className="halo" ref={glow} /></div><div className="bulb" ref={root} aria-hidden="true"><pre /><pre /><pre /></div></>;
 }

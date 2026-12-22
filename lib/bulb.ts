@@ -191,5 +191,3 @@ export function renderBulb(t: number, b: number) {
   }
   return { metal: m, glass: g, wire: f, globe: project(T.point([0, 0.35, 0])) };
 }
-/** Where the globe hangs, in columns and rows. */
-export const GLOBE: P2 = [COLS / 2, 21.6];

@@ -1,0 +1,28 @@
+{
+  "name": "sic-startup-jobs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run data:check && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "data:check": "node scripts/check-data.mjs",
+    "data:refresh": "node scripts/refresh-jobs.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "next": "15.5.31",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  },
+  "engines": { "node": "24.x" }
+}

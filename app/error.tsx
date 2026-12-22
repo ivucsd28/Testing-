@@ -1,0 +1,4 @@
+"use client";
+export default function ErrorPage({ reset }: { reset: () => void }) {
+  return <div className="empty"><h1>This page didn&apos;t load</h1><p>Your saved jobs are safe. Try loading it again.</p><button type="button" className="btn main" onClick={reset}>Try again</button></div>;
+}

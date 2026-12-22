@@ -1,0 +1,33 @@
+# Saves a fresh copy of every company's open roles in data/jobs.json.
+# The website also reads the job boards itself every six hours. This keeps the saved copy current,
+# which the site falls back on when a job board is down.
+# GitHub runs the daily schedule only when this file is on the repository's default branch.
+name: Refresh job lists
+on:
+  push:
+    branches: [jobs-board]
+    paths: [data/companies.json, lib/sources.mjs, lib/classify.mjs, .github/workflows/refresh-jobs.yml]
+  schedule:
+    - cron: "20 13 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: refresh-jobs
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: jobs-board }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run data:check
+      - run: npm test
+      - run: npm run data:refresh
+      - name: Save the new list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          git diff --cached --quiet || (git commit -m "Refresh open roles" && git push)
